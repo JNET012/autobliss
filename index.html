@@ -266,6 +266,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 /* service cards (product-card style) */
 .s-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:calc(40px * var(--sp))}
 .lay-three .s-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lay-four .s-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
 .s-tile{background:var(--card);color:var(--card-fg,var(--fg));border-radius:var(--r-card);overflow:hidden;display:flex;flex-direction:column;text-align:left}
 .s-tile .s-photo{border-radius:0;min-height:190px;padding:14px 18px}
 .lay-three .s-tile .s-photo{min-height:160px}
@@ -336,7 +337,7 @@ button,input,textarea,select{font:inherit;color:inherit}
   .s-logo-compact{display:block}
   .s-top{padding:9px 20px}
   .s-top-r{display:none}
-  .s-tiles,.lay-three .s-tiles,.s-reviews{grid-template-columns:minmax(0,1fr)}
+  .s-tiles,.lay-three .s-tiles,.lay-four .s-tiles,.s-reviews{grid-template-columns:minmax(0,1fr)}
   .s-promise-grid,.lay-two .s-promise-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .s-promise{padding:40px 22px}
   .s-stats-row{grid-template-columns:minmax(0,1fr)}
@@ -469,6 +470,21 @@ body[data-screen="studio"] #site section[data-id]{position:relative}
 .scope .chips{width:100%}
 .card-head .ask-card{display:inline-flex;align-items:center;gap:5px;margin-left:auto}
 @media (prefers-reduced-motion: reduce){ .ask-sec{transition:none} }
+
+/* hero service buttons */
+.s-quick{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:10px;margin:26px 0 4px;max-width:560px}
+.s-quick-btn{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px 16px 14px;border-radius:var(--r-small);background:rgba(255,255,255,.96);color:#1D1D1F;box-shadow:0 10px 30px -14px rgba(0,0,0,.5);cursor:pointer;transition:transform .15s}
+.s-quick-btn:hover{transform:translateY(-2px)}
+.s-quick-btn svg{width:30px;height:30px;color:var(--accent)}
+.s-quick-btn b{font:700 20px/1.1 var(--font-head);letter-spacing:-.01em;text-transform:uppercase}
+.s-quick-btn small{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--accent)}
+.s-quick-btn small .s-arrow{width:13px;height:13px}
+.s-hero-copy .s-actions:empty{display:none}
+.s-book-choice{display:flex;gap:6px;margin:6px 0 16px}
+.s-choice{flex:1;text-align:center;padding:9px 6px;border-radius:10px;border:1.5px solid #D2D2D7;font-size:14px;font-weight:600;color:#1D1D1F}
+.s-choice.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,#FFFFFF)}
+@media (prefers-reduced-motion: reduce){.s-quick-btn{transition:none}}
+@container (max-width: 760px){ .s-quick{gap:8px} .s-quick-btn{padding:12px 10px} .s-quick-btn b{font-size:16px} .s-quick-btn svg{width:24px;height:24px} }
 </style>
 </head>
 <body data-screen="site">
@@ -602,7 +618,7 @@ body[data-screen="studio"] #site section[data-id]{position:relative}
   var DESIGN_DEFAULT = { mode: "light", corners: "round", spacing: "comfortable", fonts: "modern", headings: "uppercase" };
   var BACKGROUNDS = ["default", "grey", "dark", "accent"];
   var ALIGNS = ["center", "left"];
-  var LAYOUTS = { hero: ["photo", "stacked", "split", "text"], tiles: ["two", "three"], promise: ["four", "two"] };
+  var LAYOUTS = { hero: ["photo", "stacked", "split", "text"], tiles: ["two", "three", "four"], promise: ["four", "two"] };
   var DEFAULT_BG = { stats: "grey", cta: "grey", ticker: "accent", reviews: "grey" };
   var DEFAULT_LAYOUT = { hero: "photo", tiles: "three", promise: "four" };
   var FONT_SETS = {
@@ -641,25 +657,28 @@ body[data-screen="studio"] #site section[data-id]{position:relative}
     design: DESIGN_DEFAULT,
     sections: [
       { id: "hero", type: "hero", style: { layout: "photo", align: "left" },
-        eyebrow: "Modern vehicle specialists \u00B7 Weston-super-Mare",
-        heading: "Your car. In good hands.",
-        subheading: "MOTs, servicing and specialist repairs. Clear advice. Proper care. No surprises.",
+        eyebrow: "MOT \u00B7 Servicing \u00B7 Tyres \u00B7 Weston-super-Mare",
+        heading: "MOTs, servicing & tyres. Done properly.",
+        subheading: "Ford and VW Group specialists, advanced diagnostics, and EV & hybrid trained. Clear advice, no surprises.",
         rating: "4.9", ratingText: "300+ reviews on Google",
-        primaryCta: "Book online", secondaryCta: "Call 01934 708383",
+        quickLinks: "MOT, Servicing, Tyres", primaryCta: "", secondaryCta: "Or call 01934 708383",
         image: "Shopfront",
-        cardEyebrow: "MOT & servicing", cardHeading: "Let\u2019s get you booked in.",
-        cardBody: "Good car care starts here. Enter your registration to find your vehicle.", cardButton: "Find my vehicle" },
-      { id: "strip", type: "ticker", style: { background: "accent" }, items: ["Petrol, diesel, hybrid & electric", "Photo & video evidence on every job", "Warranty-safe servicing", "HEVRA approved", "Always honest. Always improving."] },
-      { id: "trust", type: "logos", heading: "Approved, accredited and trusted by", items: ["IGA", "Trust My Garage", "HEVRA", "IMI TechSafe", "1TEC Auto", "Eurorepar", "Falken", "Shell"] },
-      { id: "services", type: "tiles", style: { layout: "three", align: "center" }, heading: "Quick. Simple. No back and forth.", subheading: "Pick a service and book in under a minute.", items: [
-        { icon: "mot", label: "Most booked", title: "MOT Class 4", text: "Thorough testing, every result explained.", price: "From [PRICE]", dark: false },
-        { icon: "service", label: "Servicing", title: "Standard Service", text: "The essential checks, oils and filters.", price: "From [PRICE]", dark: false },
-        { icon: "gauge", label: "Servicing", title: "Standard Service +", text: "A deeper service for higher-mileage cars.", price: "From [PRICE]", dark: false },
-        { icon: "calendar", label: "Combined", title: "MOT & Service", text: "Both in one visit, so you only lose the car for a day.", price: "From [PRICE]", dark: false },
-        { icon: "shield", label: "Warranty safe", title: "Manufacturer Service", text: "Your manufacturer\u2019s schedule, so your warranty stays valid.", price: "From [PRICE]", dark: false },
-        { icon: "ev", label: "Specialists", title: "Hybrid & EV", text: "HEVRA approved. IMI TechSafe trained.", price: "Ask for a quote", dark: true }
+        cardEyebrow: "Book online", cardHeading: "Book in under a minute.",
+        cardBody: "Enter your registration, then choose your MOT, service or tyres.", cardButton: "Find my vehicle" },
+      { id: "strip", type: "ticker", style: { background: "accent" }, items: ["MOTs", "Servicing", "Tyres", "Ford specialists", "VW Group specialists", "Advanced diagnostics", "EV & hybrid ready"] },
+      { id: "services", type: "tiles", style: { layout: "three", align: "center" }, heading: "Book your MOT, service or tyres.", subheading: "Our three most booked jobs. Pick one and book in under a minute.", items: [
+        { icon: "mot", label: "Most booked", title: "MOT", text: "Class 4 MOT testing, with every result explained.", price: "From [PRICE]", button: "Book an MOT", dark: false },
+        { icon: "service", label: "Servicing", title: "Servicing", text: "Standard, Standard + and manufacturer servicing that keeps your warranty valid.", price: "From [PRICE]", button: "Book a service", dark: false },
+        { icon: "tyre", label: "Tyres", title: "Tyres", text: "New tyres supplied and fitted.", price: "From [PRICE]", button: "Book tyres", dark: false }
       ] },
-      { id: "story", type: "statement", style: { background: "dark" }, heading: "Car care got complicated.", headingMuted: "We made it honest.", body: "Modern cars are rolling computers. We built AutoBliss on main-dealer training and motorsport standards, so you get proper answers, explained in plain English, with the evidence to back them up.", link: "Read our story", image: "Rally car" },
+      { id: "trust", type: "logos", heading: "Approved, accredited and trusted by", items: ["IGA", "Trust My Garage", "HEVRA", "IMI TechSafe", "1TEC Auto", "Eurorepar", "Falken", "Shell"] },
+      { id: "specialists", type: "tiles", style: { layout: "four", align: "left", background: "dark" }, heading: "Specialists in the cars we know best.", subheading: "Main-dealer knowledge for Ford and the VW Group, with the kit and training for modern, hybrid and electric cars.", items: [
+        { icon: "wrench", label: "Specialists", title: "Ford", text: "Main-dealer know-how for your Ford, without the main-dealer bill.", price: "", button: "Find out more", dark: false },
+        { icon: "shield", label: "Specialists", title: "VW Group", text: "VW, Audi, SEAT, \u0160koda and Cupra, serviced to manufacturer schedules.", price: "", button: "Find out more", dark: false },
+        { icon: "diagnostics", label: "Diagnostics", title: "Advanced diagnostics", text: "Warning lights and electrical faults found properly, with the evidence to show you.", price: "", button: "Find out more", dark: false },
+        { icon: "ev", label: "EV & hybrid", title: "EV & hybrid ready", text: "HEVRA approved and IMI TechSafe trained.", price: "", button: "Find out more", dark: false }
+      ] },
+      { id: "story", type: "statement", style: { background: "default" }, heading: "Car care got complicated.", headingMuted: "We made it honest.", body: "Modern cars are rolling computers. We built AutoBliss on main-dealer training and motorsport standards, so you get proper answers, explained in plain English, with the evidence to back them up.", link: "Read our story", image: "Rally car" },
       { id: "numbers", type: "stats", items: [
         { value: "88", label: "Net Promoter Score", note: "from our own customers" },
         { value: "16,000+", label: "Jobs completed", note: "and every one documented" },
@@ -671,11 +690,11 @@ body[data-screen="studio"] #site section[data-id]{position:relative}
         { image: "Team", caption: "The team behind the tools" }
       ] },
       { id: "social", type: "social", heading: "Life inside the garage.", subheading: "Behind-the-scenes moments, race weekends and car care tips. Follow along on TikTok.", tiktok: "autobliss_wsm", instagram: "autoblissgarage", facebook: "autoblissgarage", items: [
-        { video: "MOT bay", caption: "Every MOT result, explained", service: "MOT Class 4", price: "From [PRICE]" },
-        { video: "Oil shelf", caption: "Quality oils on every service", service: "Standard Service", price: "From [PRICE]" },
-        { video: "Shopfront", caption: "Find us on Coronation Road", service: "MOT & Service", price: "From [PRICE]" },
+        { video: "MOT bay", caption: "Every MOT result, explained", service: "MOT", price: "From [PRICE]" },
+        { video: "Oil shelf", caption: "Quality oils on every service", service: "Servicing", price: "From [PRICE]" },
+        { video: "Shopfront", caption: "Find us on Coronation Road", service: "Tyres", price: "From [PRICE]" },
         { video: "Rally car", caption: "Motorsport standards, every car", service: "Diagnostics", price: "From [PRICE]" },
-        { video: "Team", caption: "Meet the team", service: "Hybrid & EV", price: "Ask for a quote" }
+        { video: "Team", caption: "Meet the team", service: "EV & hybrid", price: "Ask for a quote" }
       ] },
       { id: "promise", type: "promise", eyebrow: "Our quality guarantee", heading: "The AutoBliss 8. We don\u2019t just promise service. We prove it.", items: [
         { title: "No surprises", text: "Every piece of work explained before it\u2019s carried out." },
@@ -693,6 +712,7 @@ body[data-screen="studio"] #site section[data-id]{position:relative}
         { quote: "[Paste a real Google review here]", author: "[Customer name]" }
       ] },
       { id: "faq", type: "faq", heading: "Questions? Answered.", items: [
+        { q: "Do you specialise in Ford and VW Group cars?", a: "Yes. Ford and the VW Group (VW, Audi, SEAT, \u0160koda and Cupra) are our specialism, with main-dealer knowledge, the right diagnostic equipment and manufacturer service schedules." },
         { q: "Can an independent garage service my car without affecting the warranty?", a: "Yes. We follow manufacturer service schedules and use quality parts and oils, so your warranty stays valid while you avoid dealership prices." },
         { q: "Do you work on hybrid and electric vehicles?", a: "Yes. We\u2019re a HEVRA Approved Garage and part of the 1TEC Auto EV Hub network, with IMI TechSafe trained technicians." },
         { q: "Will I get updates while my car is with you?", a: "Yes. A dedicated team keeps you informed throughout, and we document our work with photos and video so you can see what your car needs and why." }
@@ -702,11 +722,11 @@ body[data-screen="studio"] #site section[data-id]{position:relative}
   };
 
   var TYPES = {
-    hero:      { label: "Hero",            fields: ["eyebrow", "heading", "subheading", "rating", "ratingText", "primaryCta", "secondaryCta", "image", "cardEyebrow", "cardHeading", "cardBody", "cardButton"] },
+    hero:      { label: "Hero",            fields: ["eyebrow", "heading", "subheading", "quickLinks", "rating", "ratingText", "primaryCta", "secondaryCta", "image", "cardEyebrow", "cardHeading", "cardBody", "cardButton"] },
     ticker:    { label: "Scrolling strip", fields: [], list: "strings" },
     logos:     { label: "Logo strip",      fields: ["heading"], list: "strings" },
     checks:    { label: "Selling points",  fields: [], list: "strings" },
-    tiles:     { label: "Service cards",   fields: ["heading", "subheading"], list: ["icon", "label", "title", "text", "price", "dark"] },
+    tiles:     { label: "Service cards",   fields: ["heading", "subheading"], list: ["icon", "label", "title", "text", "price", "button", "dark"] },
     statement: { label: "Statement",       fields: ["heading", "headingMuted", "body", "link", "image"] },
     social:    { label: "Socials",         fields: ["heading", "subheading", "tiktok", "instagram", "facebook"], list: ["video", "caption", "service", "price"] },
     photos:    { label: "Photo row",       fields: ["heading", "subheading"], list: ["image", "caption"] },
@@ -722,7 +742,7 @@ body[data-screen="studio"] #site section[data-id]{position:relative}
   var LONG_FIELDS = { body: 1, subheading: 1, text: 1, a: 1, cardBody: 1, quote: 1 };
   var FIELD_NAMES = {
     headingMuted: "Heading (grey part)", primaryCta: "Main button", secondaryCta: "Second button", q: "Question", a: "Answer",
-    image: "Photo (Shopfront, MOT bay, Oil shelf, Team or Rally car)", icon: "Icon (mot, service, gauge, calendar, shield, ev, wrench, tyre, brakes or diagnostics)", caption: "Caption", video: "Video (example clips: Shopfront, MOT bay, Oil shelf, Team or Rally car)", service: "Service to book", tiktok: "TikTok handle", instagram: "Instagram handle", facebook: "Facebook page name", rating: "Rating (e.g. 4.9)", ratingText: "Rating text", cardEyebrow: "Booking card label",
+    image: "Photo (Shopfront, MOT bay, Oil shelf, Team or Rally car)", icon: "Icon (mot, service, gauge, calendar, shield, ev, wrench, tyre, brakes or diagnostics)", caption: "Caption", quickLinks: "Big service buttons (comma separated, e.g. MOT, Servicing, Tyres)", video: "Video (example clips: Shopfront, MOT bay, Oil shelf, Team or Rally car)", service: "Service to book", tiktok: "TikTok handle", instagram: "Instagram handle", facebook: "Facebook page name", rating: "Rating (e.g. 4.9)", ratingText: "Rating text", cardEyebrow: "Booking card label",
     cardHeading: "Booking card heading", cardBody: "Booking card text", cardButton: "Booking card button",
     quote: "Review", author: "Name", strapline: "Top bar message", straplineHighlight: "Top bar highlight", area: "Top bar location"
   };
@@ -812,7 +832,7 @@ body[data-screen="studio"] #site section[data-id]{position:relative}
   var SEED = cleanSite(SEED_RAW);
 
   /* ---------------- State ---------------- */
-  var STORE = "autobliss-content-studio-v5";
+  var STORE = "autobliss-content-studio-v7";
   var state = { site: clone(SEED), published: clone(SEED), history: [], future: [], device: "desktop", tab: "ask", busy: false };
   var turns = [];
 
@@ -869,6 +889,26 @@ body[data-screen="studio"] #site section[data-id]{position:relative}
     var k = String(name || "").trim().toLowerCase();
     return ICONS[k] ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[k] + "</svg>" : "";
   }
+  // The big service buttons in the hero, each with a matching icon.
+  function quickIcon(label) {
+    var l = String(label).toLowerCase();
+    return /mot/.test(l) ? "mot" : /serv/.test(l) ? "service" : /tyre|tire/.test(l) ? "tyre" : /diag/.test(l) ? "diagnostics" : /brake/.test(l) ? "brakes" : /ev|hybrid|electric/.test(l) ? "ev" : "wrench";
+  }
+  function quickList(v) { return String(v || "").split(",").map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 4); }
+  function quick(v) {
+    var L = quickList(v);
+    if (!L.length) return "";
+    return '<div class="s-quick" style="--n:' + L.length + '">' + L.map(function (x) {
+      return '<span class="s-quick-btn">' + iconSvg(quickIcon(x)) + "<b>" + esc(x) + "</b><small>Book " + ARROW + "</small></span>";
+    }).join("") + "</div>";
+  }
+  function bookChoice(v) {
+    var L = quickList(v);
+    if (!L.length) return "";
+    return '<span class="s-book-label">What do you need?</span><div class="s-book-choice">' + L.map(function (x, i) {
+      return '<span class="s-choice' + (i === 0 ? " on" : "") + '">' + esc(x) + "</span>";
+    }).join("") + "</div>";
+  }
   // Socials: handles are tidied to the characters the platforms allow.
   var IN_CLAUDE = !!(window.claude && typeof window.claude.use === "function");
   function handle(v) { return String(v || "").replace(/^.*\.com\//, "").replace(/^@/, "").replace(/[^A-Za-z0-9._]/g, "").slice(0, 40); }
@@ -900,6 +940,7 @@ body[data-screen="studio"] #site section[data-id]{position:relative}
         (s.eyebrow ? '<p class="s-eyebrow">' + esc(s.eyebrow) + "</p>" : "") +
         "<h1>" + esc(s.heading) + "</h1>" +
         (s.subheading ? '<p class="s-lede">' + esc(s.subheading) + "</p>" : "") +
+        quick(s.quickLinks) +
         rating(s) +
         '<div class="s-actions">' +
           (s.primaryCta ? '<span class="s-btn">' + esc(s.primaryCta) + ARROW + "</span>" : "") +
@@ -910,6 +951,7 @@ body[data-screen="studio"] #site section[data-id]{position:relative}
           (s.cardEyebrow ? '<div class="s-book-eyebrow">' + esc(s.cardEyebrow) + "</div>" : "") +
           (s.cardHeading ? "<h2>" + esc(s.cardHeading) + "</h2>" : "") +
           (s.cardBody ? "<p>" + esc(s.cardBody) + "</p>" : "") +
+          bookChoice(s.quickLinks) +
           '<span class="s-book-label">Your vehicle registration</span>' +
           '<div class="s-plate" aria-hidden="true"><span class="s-plate-uk">UK</span><span class="s-plate-reg">YOUR REG</span></div>' +
           '<div class="s-book-hint">Without spaces</div>' +
@@ -943,7 +985,7 @@ body[data-screen="studio"] #site section[data-id]{position:relative}
             "<h3>" + esc(t.title) + "</h3>" +
             (t.text ? "<p>" + esc(t.text) + "</p>" : "") +
             '<div class="s-tile-foot">' + (t.price ? '<span class="s-price">' + esc(t.price) + "</span>" : "") +
-            '<span class="s-btn s-btn-sm">Book now</span></div></div></article>';
+            '<span class="s-btn s-btn-sm">' + esc(t.button || "Book now") + "</span></div></div></article>";
         }).join("") + "</div>";
     },
     statement: function (s) {
@@ -1501,6 +1543,7 @@ body[data-screen="studio"] #site section[data-id]{position:relative}
     "- The hero's booking card fields (cardEyebrow, cardHeading, cardBody, cardButton) only show in the hero's photo layout.",
     "- Photos: the hero, statement and photo row sections show a real photo when their image field is exactly one of: " + PHOTO_NAMES.join(", ") + ". Any other text shows as a grey placeholder labelled with that text. Leave a statement's image empty for no photo.",
     "- The socials section links to TikTok, Instagram and Facebook from the handles in its fields; change a handle only if the owner gives a new one. Its items are short videos, each with a caption and a service to book; the video field must be one of: " + PHOTO_NAMES.join(", ") + " (example clips).",
+    "- The hero's quickLinks field is a comma-separated list (up to 4) shown as big service buttons with icons and as choices on the booking card; the owner wants MOT, Servicing and Tyres to stay the most obvious things on the page.",
     "- Service cards have an icon field; use one of: " + ICON_NAMES.join(", ") + ", or leave it empty for no icon.",
     "",
     "Look and feel:",
@@ -1685,6 +1728,12 @@ body[data-screen="studio"] #site section[data-id]{position:relative}
     if (b) setScope(b.getAttribute("data-ask"));
   });
 
+  // The booking card's service choice can be tapped.
+  document.addEventListener("click", function (e) {
+    var c = e.target.closest && e.target.closest("#site .s-choice");
+    if (!c) return;
+    c.parentNode.querySelectorAll(".s-choice").forEach(function (x) { x.classList.toggle("on", x === c); });
+  });
   function refreshTikTok() {
     if (IN_CLAUDE || !document.querySelector("#site .tiktok-embed")) return;
     var old = document.getElementById("tt-embed-js"); if (old) old.remove();
